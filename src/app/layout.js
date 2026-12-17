@@ -1,24 +1,23 @@
-import { Inter } from "next/font/google";
+import { Archivo } from "next/font/google";
+import "./globals.css";
+import "./intro.css";
+import LaunchOverlay from "@/components/LaunchOverlay";
 
-const inter = Inter({ subsets: ["latin"] });
+const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font" });
 
 export const metadata = {
-  title: "AI Music Player",
-  description: "Plays Song Accoring to the user's emotion",
+  title: "Moodwave",
+  description: "Moodwave reads your facial expression through your camera and plays songs from Apple Music that match your mood.",
 };
+
+export const viewport = { width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
-      <body
-        style={{
-          background: "#3865A2FF",
-          padding: "0px",
-          margin: "0px",
-        }}
-        className={inter.className}
-      >
+    <html lang="en" className={archivo.variable}>
+      <body>
         {children}
+        <LaunchOverlay />
       </body>
     </html>
   );
