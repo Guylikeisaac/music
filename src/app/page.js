@@ -14,6 +14,8 @@ const PANELS = [
   { mood: "angry", from: "bottom", sfx: "ゴゴゴ" },
 ];
 const TITLE = "MOODWAVE".split("");
+const LEADER = "Kunal Chaudhary";
+const TEAM = ["Arjun Sangwan", "Preet Chaudhary", "Lakshay Prakash Vats"];
 const INTRO_MS = 3100;
 
 // Anime focus lines, redrawn every frame with fresh randomness so they flicker.
@@ -160,6 +162,23 @@ export default function Intro() {
           <span className="launch-text">{phase === "charge" ? "Charging…" : "Launch Moodwave"}</span>
         </button>
         <p className="hint">Sound on. Click anywhere to skip the intro.</p>
+
+        {/* Credits: heading, then the leader, then each teammate in turn */}
+        <section className="credits" aria-label="Credits">
+          <p className="credits-head">Made by {LEADER} &amp; team</p>
+          <p className="credit lead" style={{ "--n": 0 }}>
+            <small>Leader</small>
+            <b>{LEADER}</b>
+          </p>
+          <ol className="crew">
+            {TEAM.map((name, i) => (
+              <li key={name} className="credit" style={{ "--n": i + 1 }}>
+                <span className="num">{i + 1}</span>
+                {name}
+              </li>
+            ))}
+          </ol>
+        </section>
       </div>
 
       {/* Launch impact */}

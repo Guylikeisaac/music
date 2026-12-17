@@ -110,6 +110,42 @@
 }
 @keyframes wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 
+/* Credits: heading wipes in, then the leader and each teammate slam in one after another */
+.credits {
+  position: absolute; left: clamp(16px, 3vw, 40px); top: clamp(16px, 3vw, 40px);
+  display: grid; justify-items: start; gap: 6px; text-align: left; max-width: calc(100vw - 32px);
+}
+.credits-head {
+  margin: 0 0 4px; background: var(--night); color: var(--cream);
+  font-size: clamp(13px, 1.2vw, 16px); font-weight: 800; font-stretch: 80%; text-transform: uppercase; letter-spacing: 0.06em;
+  padding: 5px 12px; transform: rotate(-2deg);
+  animation: wipe 0.36s var(--spring-soft) calc(2.7s - var(--skip)) both;
+}
+.credit {
+  margin: 0; display: flex; align-items: center; gap: 10px;
+  color: var(--cream); font-weight: 800; font-stretch: 75%; text-transform: uppercase; line-height: 1;
+  text-shadow: 0.06em 0.06em 0 var(--night);
+  font-size: clamp(16px, 1.6vw, 22px);
+  animation: credit-in 0.42s var(--spring) calc(3s + var(--n) * 0.28s - var(--skip)) both;
+}
+.credit.lead { flex-direction: column; align-items: flex-start; gap: 2px; margin-bottom: 4px; }
+.credit.lead small {
+  font-size: 12px; letter-spacing: 0.12em; text-shadow: none;
+  background: #ffc83d; color: var(--night); border: 2px solid var(--night); padding: 2px 8px;
+}
+.credit.lead b { font-size: clamp(30px, 3.6vw, 52px); font-weight: 900; font-stretch: 62%; }
+.crew { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.credit .num {
+  display: grid; place-items: center; width: 1.5em; height: 1.5em; border-radius: 50%; flex: none;
+  background: var(--cream); color: var(--night); border: 2px solid var(--night);
+  font-size: 0.8em; text-shadow: none;
+}
+@keyframes credit-in {
+  from { opacity: 0; transform: translateX(-30px) scale(1.8) rotate(-8deg); }
+  55% { opacity: 1; }
+  to { opacity: 1; transform: none; }
+}
+
 .launch {
   position: relative; margin-top: 38px; min-height: 76px; padding: 0 44px; border-radius: 999px;
   background: var(--cream); color: var(--night); border: 3px solid var(--night);
