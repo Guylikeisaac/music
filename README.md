@@ -4,7 +4,7 @@ AI Music Player leverages facial detection and emotion recognition to provide a 
 
 ## Usage
 
-1. Open your browser and navigate to `https://ai-music-player-360.vercel.app/`.
+1. Open your browser and navigate to `https://music-beta-livid.vercel.app/`.
 2. Allow the application to access your camera.
 3. The application will detect your face and emotions in real-time and play a song based on your current mood.
 4. Customize the song for each emotion by uploading a different song.
